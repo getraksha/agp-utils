@@ -1,0 +1,14 @@
+# Compiled binary (output of `go build`)
+/create-car-reservations-mock-db/create-car-reservations-mock-db
+*.exe
+
+# Generated mock data
+*.db
+*.db-shm
+*.db-wal
+
+# OS / editor
+.DS_Store
+
+# Release / local build output
+/dist/

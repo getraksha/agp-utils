@@ -1,0 +1,41 @@
+# GoReleaser config — https://goreleaser.com
+# Builds the mock-db generator for every supported platform on a `v*` tag and
+# publishes a GitHub Release with per-platform archives + checksums.
+version: 2
+
+project_name: agp-utils
+
+builds:
+  - id: create-car-reservations-mock-db
+    dir: create-car-reservations-mock-db # the utility is its own Go module
+    main: .
+    binary: create-car-reservations-mock-db
+    env:
+      - CGO_ENABLED=0 # pure-Go SQLite — cross-compiles cleanly
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - id: default
+    name_template: "create-car-reservations-mock-db_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: getraksha
+    name: agp-utils
+
+changelog:
+  use: github
